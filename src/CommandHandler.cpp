@@ -120,6 +120,11 @@ void CCommandHandler::vProcEnter(HWND hMain, HWND hEditBox) {
 
     // Commands
     if (sInput == L"exit") {
+         /** Don't persist the command itself: the window text is saved on shutdown, so
+             reset the current line to an empty prompt before quitting. Otherwise the
+             "> exit" line would be restored on the next start.                          */
+         SendMessage(hEditBox, EM_SETSEL, dwLineIndex, -1);
+         SendMessage(hEditBox, EM_REPLACESEL, 0, (LPARAM)L"> ");
          SendMessage(hMain, WM_DESTROY, 0, 0);
          return;
     } else if (sInput == L"clear") {
